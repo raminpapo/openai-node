@@ -1,0 +1,171 @@
+# checkpoints.ts - Documentation
+
+## File Metadata
+- **Path**: `src/resources/fine-tuning/jobs/checkpoints.ts`
+- **Size**: 2819 bytes
+- **Lines**: 108
+- **Extension**: `.ts`
+- **Last Modified**: 2025-11-18T22:38:18.573458
+
+## Original Source
+
+```typescript
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+import { APIResource } from '../../../core/resource';
+import { CursorPage, type CursorPageParams, PagePromise } from '../../../core/pagination';
+import { RequestOptions } from '../../../internal/request-options';
+import { path } from '../../../internal/utils/path';
+
+export class Checkpoints extends APIResource {
+  /**
+   * List checkpoints for a fine-tuning job.
+   *
+   * @example
+   * ```ts
+   * // Automatically fetches more pages as needed.
+   * for await (const fineTuningJobCheckpoint of client.fineTuning.jobs.checkpoints.list(
+   *   'ft-AF1WoRqd3aJAHsqc9NY7iL8F',
+   * )) {
+   *   // ...
+   * }
+   * ```
+   */
+  list(
+    fineTuningJobID: string,
+    query: CheckpointListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): PagePromise<FineTuningJobCheckpointsPage, FineTuningJobCheckpoint> {
+    return this._client.getAPIList(
+      path`/fine_tuning/jobs/${fineTuningJobID}/checkpoints`,
+      CursorPage<FineTuningJobCheckpoint>,
+      { query, ...options },
+    );
+  }
+}
+
+export type FineTuningJobCheckpointsPage = CursorPage<FineTuningJobCheckpoint>;
+
+/**
+ * The `fine_tuning.job.checkpoint` object represents a model checkpoint for a
+ * fine-tuning job that is ready to use.
+ */
+export interface FineTuningJobCheckpoint {
+  /**
+   * The checkpoint identifier, which can be referenced in the API endpoints.
+   */
+  id: string;
+
+  /**
+   * The Unix timestamp (in seconds) for when the checkpoint was created.
+   */
+  created_at: number;
+
+  /**
+   * The name of the fine-tuned checkpoint model that is created.
+   */
+  fine_tuned_model_checkpoint: string;
+
+  /**
+   * The name of the fine-tuning job that this checkpoint was created from.
+   */
+  fine_tuning_job_id: string;
+
+  /**
+   * Metrics at the step number during the fine-tuning job.
+   */
+  metrics: FineTuningJobCheckpoint.Metrics;
+
+  /**
+   * The object type, which is always "fine_tuning.job.checkpoint".
+   */
+  object: 'fine_tuning.job.checkpoint';
+
+  /**
+   * The step number that the checkpoint was created at.
+   */
+  step_number: number;
+}
+
+export namespace FineTuningJobCheckpoint {
+  /**
+   * Metrics at the step number during the fine-tuning job.
+   */
+  export interface Metrics {
+    full_valid_loss?: number;
+
+    full_valid_mean_token_accuracy?: number;
+
+    step?: number;
+
+    train_loss?: number;
+
+    train_mean_token_accuracy?: number;
+
+    valid_loss?: number;
+
+    valid_mean_token_accuracy?: number;
+  }
+}
+
+export interface CheckpointListParams extends CursorPageParams {}
+
+export declare namespace Checkpoints {
+  export {
+    type FineTuningJobCheckpoint as FineTuningJobCheckpoint,
+    type FineTuningJobCheckpointsPage as FineTuningJobCheckpointsPage,
+    type CheckpointListParams as CheckpointListParams,
+  };
+}
+
+```
+
+## High-Level Overview
+
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+/**
+* List checkpoints for a fine-tuning job.
+*
+* @example
+* ```ts
+* // Automatically fetches more pages as needed.
+* for await (const fineTuningJobCheckpoint of client.fineTuning.jobs.checkpoints.list(
+*   'ft-AF1WoRqd3aJAHsqc9NY7iL8F',
+* )) {
+*   // ...
+* }
+* ```
+*/
+
+## Detailed Walkthrough
+
+
+### Classes
+
+- **Checkpoints**: Class defined at character position 355
+
+### Types/Interfaces
+
+- **CursorPageParams**: Type/Interface defined at character position 163
+- **FineTuningJobCheckpointsPage**: Type/Interface defined at character position 1091
+- **FineTuningJobCheckpoint**: Type/Interface defined at character position 1300
+- **Metrics**: Type/Interface defined at character position 2244
+- **CheckpointListParams**: Type/Interface defined at character position 2508
+- **FineTuningJobCheckpoint**: Type/Interface defined at character position 2629
+- **FineTuningJobCheckpointsPage**: Type/Interface defined at character position 2690
+- **CheckpointListParams**: Type/Interface defined at character position 2761
+
+## Usage Examples
+
+No explicit usage examples found in this file.
+
+## Related Files
+
+- `../../../core/resource`
+- `../../../core/pagination`
+- `../../../internal/request-options`
+- `../../../internal/utils/path`
+
+## Notes
+
+⚡ **Performance**: File uses async/await patterns.
